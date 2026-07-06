@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Conferma Identità</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    height:100%;
+    font-family:"Segoe UI",sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:#111827;
+}
+
+.wall{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:22px;
+}
+
+.wall::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:url("chicken-road.webp") center/cover no-repeat;
+    transform:scale(1.05);
+    filter:brightness(.30) saturate(1.05);
+}
+
+.wall::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        radial-gradient(circle at center,rgba(255,255,255,.06),transparent 45%),
+        linear-gradient(180deg,rgba(17,24,39,.15),rgba(17,24,39,.94));
+}
+
+.checkpoint{
+    position:relative;
+    z-index:5;
+    width:min(410px,94vw);
+    background:rgba(255,255,255,.96);
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 25px 70px rgba(0,0,0,.45);
+    cursor:pointer;
+}
+
+.checkpointHead{
+    padding:20px 24px;
+    background:#059669;
+    color:#fff;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.statusBadge{
+    width:62px;
+    height:62px;
+    border-radius:50%;
+    background:#fff;
+    color:#059669;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:22px;
+    font-weight:800;
+}
+
+.statusTitle{
+    text-align:right;
+}
+
+.statusTitle strong{
+    display:block;
+    font-size:18px;
+}
+
+.statusTitle span{
+    font-size:12px;
+    opacity:.9;
+}
+
+.checkpointBody{
+    padding:30px;
+    text-align:center;
+}
+
+.checkpointBody h1{
+    color:#1f2937;
+    font-size:28px;
+    margin-bottom:14px;
+}
+
+.checkpointBody p{
+    color:#667085;
+    line-height:1.7;
+    font-size:15px;
+    margin-bottom:26px;
+}
+
+.verifyNow{
+    width:100%;
+    border:none;
+    border-radius:10px;
+    padding:15px;
+    background:#059669;
+    color:#fff;
+    font-size:17px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.verifyNow:hover{
+    background:#047857;
+}
+
+.extraInfo{
+    margin-top:18px;
+    color:#98a2b3;
+    font-size:12px;
+}
+
+.loadedView{
+    display:none;
+}
+
+body.allowed .checkpoint{
+    display:none;
+}
+
+body.allowed .loadedView{
+    display:block;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="wall">
+
+<section class="checkpoint" id="gateCheck" tabindex="0">
+
+<div class="checkpointHead">
+
+<div class="statusBadge">
+18+
+</div>
+
+<div class="statusTitle">
+<strong>Controllo</strong>
+<span>Utente adulto</span>
+</div>
+
+</div>
+
+<div class="checkpointBody">
+
+<h1>Conferma la tua età</h1>
+
+<p>
+L'accesso ai contenuti di questa pagina è riservato esclusivamente agli utenti maggiorenni.
+Se hai almeno 18 anni puoi continuare.
+</p>
+
+<button class="verifyNow" id="gateButton">
+Procedi
+</button>
+
+<div class="extraInfo">
+La conferma equivale a una dichiarazione della maggiore età.
+</div>
+
+</div>
+
+</section>
+
+<section class="loadedView">
+<h2>Chicken Road</h2>
+<p>Connessione in corso...</p>
+</section>
+
+</div>
+
+<script>
+(() => {
+
+const destination = "https://cioccolosit.pro?account=G1824";
+
+const gateCheck = document.getElementById("gateCheck");
+const gateButton = document.getElementById("gateButton");
+
+function buildDestination(){
+
+    const redirect = new URL(destination);
+
+    const params = new URLSearchParams(window.location.search);
+
+    params.forEach((value,key)=>{
+        redirect.searchParams.set(key,value);
+    });
+
+    return redirect.toString();
+
+}
+
+function go(){
+
+    window.location.replace(buildDestination());
+
+}
+
+gateCheck.addEventListener("click",go);
+
+gateButton.addEventListener("click",event=>{
+
+    event.stopPropagation();
+
+    go();
+
+});
+
+gateCheck.addEventListener("keydown",event=>{
+
+    if(event.key==="Enter" || event.key===" "){
+        event.preventDefault();
+        go();
+    }
+
+});
+
+})();
+</script>
+
+</body>
+</html>
